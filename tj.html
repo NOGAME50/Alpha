@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NOGAME XMD – Connexion</title>
+  <style>
+    :root{
+      --bg:#0f1220;
+      --card:#181c2f;
+      --accent:#6c8cff;
+      --accent-2:#3ddc97;
+      --text:#e8ecf1;
+      --muted:#a8b0c2;
+      --danger:#ff6b6b;
+      --focus:0 0 0 3px rgba(108,140,255,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -20%, rgba(61,220,151,.12), transparent 60%),
+        radial-gradient(1000px 500px at 110% 10%, rgba(108,140,255,.10), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .wrap{
+      width:100%;
+      max-width:420px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      margin-bottom:18px;
+      user-select:none;
+    }
+    .logo{
+      width:42px; height:42px;
+      border-radius:12px;
+      background:
+        conic-gradient(from 210deg, var(--accent), var(--accent-2), var(--accent));
+      box-shadow:0 8px 30px rgba(108,140,255,.25);
+      position:relative;
+    }
+    .logo::after{
+      content:"";
+      position:absolute; inset:8px;
+      border-radius:8px;
+      background:#101425;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.4rem;
+      letter-spacing:.4px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.03), transparent), var(--card);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:16px;
+      box-shadow:
+        0 20px 40px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.05);
+      padding:22px;
+    }
+    .subtitle{
+      margin:0 0 14px;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+    form{
+      display:grid;
+      gap:14px;
+      margin-top:6px;
+    }
+    label{
+      font-weight:600;
+      font-size:.92rem;
+    }
+    .input{
+      margin-top:6px;
+      display:flex;
+      gap:10px;
+    }
+    .select, .field{
+      flex:1;
+      background:#101425;
+      border:1px solid rgba(255,255,255,.08);
+      color:var(--text);
+      border-radius:12px;
+      padding:12px 14px;
+      outline:none;
+      transition:border .2s, box-shadow .2s, transform .05s;
+    }
+    .select{flex:0 0 125px}
+    .select:focus, .field:focus{box-shadow:var(--focus)}
+    .field::placeholder{color:#8c94a9}
+    .hint{
+      margin-top:6px;
+      color:var(--muted);
+      font-size:.82rem;
+    }
+    .error{
+      display:none;
+      margin-top:8px;
+      color:var(--danger);
+      font-size:.87rem;
+      font-weight:600;
+    }
+    .submit{
+      margin-top:6px;
+      background:linear-gradient(180deg, var(--accent), #4e68ff);
+      color:white;
+      border:none;
+      border-radius:12px;
+      padding:12px 16px;
+      font-weight:700;
+      letter-spacing:.3px;
+      cursor:pointer;
+      box-shadow:0 12px 30px rgba(108,140,255,.35);
+      transition:transform .06s ease, filter .2s ease;
+    }
+    .submit:hover{filter:brightness(1.05)}
+    .submit:active{transform:translateY(1px)}
+    .terms{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:.82rem;
+      line-height:1.4;
+    }
+    .footer{
+      margin-top:14px;
+      text-align:center;
+      color:var(--muted);
+      font-size:.85rem;
+    }
+    .divider{
+      height:1px; background:rgba(255,255,255,.08);
+      margin:12px 0;
+    }
+    @media (max-width:420px){
+      .select{flex:0 0 100px}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand" aria-label="NOGAME XMD">
+      <div class="logo" aria-hidden="true"></div>
+      <h1>NOGAME XMD</h1>
+    </div>
+
+    <section class="card" role="region" aria-labelledby="title">
+      <h2 id="title" class="subtitle">Connectez-vous avec votre numéro de téléphone pour accéder au bot.</h2>
+
+      <form id="login-form" action="/api/login" method="POST" novalidate>
+        <label for="phone">Numéro de téléphone</label>
+        <div class="input">
+          <select id="country" name="country" class="select" aria-label="Indicatif pays">
+            <option value="+509">+509 (Haïti)</option>
+            <option value="+1">+1 (États‑Unis/Canada)</option>
+            <option value="+33">+33 (France)</option>
+            <option value="+44">+44 (Royaume‑Uni)</option>
+            <option value="+229">+229 (Bénin)</option>
+          </select>
+          <input
+            id="phone"
+            name="phone"
+            class="field"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="Ex.: 37 12 34 56"
+            pattern="^[0-9\\s\\-]{6,15}$"
+            required
+            aria-describedby="phone-hint phone-error"
+          />
+        </div>
+        <div id="phone-hint" class="hint">Entrez le numéro sans l’indicatif si vous l’avez déjà sélectionné ci‑dessus.</div>
+        <div id="phone-error" class="error">Veuillez entrer un numéro valide (6 à 15 chiffres).</div>
+
+        <button class="submit" type="submit">Se connecter</button>
+
+        <div class="terms">
+          En continuant, vous acceptez les conditions et la politique de confidentialité de la plateforme. Nous pouvons envoyer un code de vérification à votre numéro.
+        </div>
+
+        <div class="divider"></div>
+        <div class="footer">© 2025 NOGAME XMD</div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // Validation simple côté navigateur
+    const form = document.getElementById('login-form');
+    const phone = document.getElementById('phone');
+    const error = document.getElementById('phone-error');
+    const country = document.getElementById('country');
+
+    form.addEventListener('submit', (e) => {
+      const raw = phone.value.trim();
+      const digits = raw.replace(/[^0-9]/g, '');
+      if (digits.length < 6 || digits.length > 15) {
+        e.preventDefault();
+        error.style.display = 'block';
+        phone.focus();
+        return;
+      }
+      error.style.display = 'none';
+
+      // Construit le numéro complet (indicatif + chiffres)
+      const fullNumber = ${country.value}${digits};
+
+      // Met le numéro complet dans la payload du formulaire
+      const formData = new FormData(form);
+      formData.set('phone', fullNumber);
+
+      // Option AJAX (décommentez pour l’utiliser) :
+      /*
+      e.preventDefault();
+      fetch(form.action, {
+        method: 'POST',
+        body: formData
+      }).then(async (res) => {
+        if (!res.ok) throw new Error('Erreur de connexion');
+        // Redirection après succès
+        window.location.href = '/verify';
+      }).catch(() => {
+        error.textContent = 'Connexion impossible. Veuillez réessayer.';
+        error.style.display = 'block';
+      });
+      */
+    });
+
+    phone.addEventListener('input', () => {
+      error.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
